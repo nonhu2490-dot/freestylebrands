@@ -1,0 +1,303 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item for Freestyle Brands.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160, "pattern": "^[a-z0-9-]+$" },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9._-]+$" },
+        "price": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "description": { "type": "string", "maxLength": 3000 },
+        "categoryId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "categoryName": { "type": "string", "maxLength": 80 },
+        "images": { "type": "array" },
+        "sizes": { "type": "array" },
+        "colors": { "type": "array" },
+        "stock": { "type": "number" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "bestseller": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 260 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "slug",
+        "sku",
+        "price",
+        "description",
+        "categoryId",
+        "categoryName",
+        "images",
+        "sizes",
+        "colors",
+        "stock",
+        "active",
+        "featured",
+        "bestseller",
+        "isNew",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Storefront product category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "description": { "type": "string", "maxLength": 400 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "order", "active", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Manageable storefront hero campaign banner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "ctaText": { "type": "string", "maxLength": 60 },
+        "ctaLink": { "type": "string", "maxLength": 200 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "ctaText", "ctaLink", "imageUrl", "active", "order", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9_-]+$" },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed"] },
+        "discountValue": { "type": "number" },
+        "minOrderValue": { "type": "number" },
+        "active": { "type": "boolean" },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "discountValue", "minOrderValue", "active", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order saved in Firestore prior to WhatsApp redirection.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerWhatsapp": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "cep": { "type": "string", "minLength": 8, "maxLength": 12 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "neighborhood": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "street": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "number": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "complement": { "type": "string", "maxLength": 120 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "shippingService": { "type": "string", "maxLength": 80 },
+        "discount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 32 },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pendente", "pago", "enviado", "entregue", "cancelado"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerWhatsapp",
+        "cep",
+        "state",
+        "city",
+        "neighborhood",
+        "street",
+        "number",
+        "items",
+        "subtotal",
+        "shippingCost",
+        "shippingService",
+        "discount",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Authenticated customer profile and saved delivery address (PII isolated).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "whatsapp": { "type": "string", "maxLength": 32 },
+        "cep": { "type": "string", "maxLength": 12 },
+        "state": { "type": "string", "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 80 },
+        "neighborhood": { "type": "string", "maxLength": 80 },
+        "street": { "type": "string", "maxLength": 160 },
+        "number": { "type": "string", "maxLength": 24 },
+        "complement": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "createdAt", "updatedAt"]
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "Synchronized customer shopping bag.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront configuration managed in /admin.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 140 },
+        "concept": { "type": "string", "maxLength": 120 },
+        "storyText": { "type": "string", "maxLength": 2000 },
+        "whatsappNumber": { "type": "string", "maxLength": 24, "pattern": "^[0-9]{10,15}$" },
+        "instagramUrl": { "type": "string", "maxLength": 200 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "locations": { "type": "array" },
+        "shippingOriginCep": { "type": "string", "maxLength": 12 },
+        "shippingEnabledServices": { "type": "array" },
+        "freeShippingThreshold": { "type": "number" },
+        "defaultFlatShipping": { "type": "number" },
+        "correiosConfigured": { "type": "boolean" },
+        "melhorenvioConfigured": { "type": "boolean" },
+        "jadlogConfigured": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 260 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeName",
+        "tagline",
+        "concept",
+        "storyText",
+        "whatsappNumber",
+        "instagramUrl",
+        "contactEmail",
+        "locations",
+        "shippingOriginCep",
+        "shippingEnabledServices",
+        "freeShippingThreshold",
+        "defaultFlatShipping",
+        "correiosConfigured",
+        "melhorenvioConfigured",
+        "jadlogConfigured",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store administrator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "SetupStatus": {
+      "title": "SetupStatus",
+      "description": "Non-PII sentinel flag indicating whether initial admin setup has been completed.",
+      "type": "object",
+      "properties": {
+        "initialized": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["initialized", "createdAt"]
+    },
+    "AdminSecrets": {
+      "title": "AdminSecrets",
+      "description": "Admin-only shipping gateway metadata.",
+      "type": "object",
+      "properties": {
+        "correiosContrato": { "type": "string", "maxLength": 120 },
+        "melhorEnvioClientId": { "type": "string", "maxLength": 120 },
+        "jadlogConta": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront products catalog."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Hero campaign banners."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupons keyed by uppercase code."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Authenticated customer PII and saved addresses."
+    },
+    "/carts/{userId}": {
+      "schema": { "$ref": "#/entities/Cart" },
+      "description": "User shopping bag sync."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public store configuration (doc ID: store)."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized administrator records."
+    },
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/SetupStatus" },
+      "description": "Initial setup sentinel status (doc ID: setupStatus)."
+    },
+    "/adminSecrets/{secretId}": {
+      "schema": { "$ref": "#/entities/AdminSecrets" },
+      "description": "Restricted admin shipping configuration metadata."
+    }
+  }
+}

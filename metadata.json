@@ -1,0 +1,6 @@
+{
+  "name": "FREESTYLE BRANDS",
+  "description": "Cultura Indiana — Liberdade que transcende sua essência! Loja oficial de moda feminina fluida com unidades em Teresina Shopping e Rio Anil Shopping.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
