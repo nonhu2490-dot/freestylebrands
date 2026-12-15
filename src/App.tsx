@@ -46,10 +46,10 @@ function StoreShell() {
   const [bannerVisible, setBannerVisible] = useState(true);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF7F2] text-[#2C2B29]">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#FBF7F2] text-[#2C2B29]">
       {bannerVisible && route !== 'admin' && route !== 'admin-setup' && (
-        <div className="bg-[#1A2A4A] text-white text-[11px] sm:text-xs h-9 px-4 flex items-center justify-center relative">
-          <p className="truncate pr-6 tracking-wide">
+        <div className="bg-[#1A2A4A] text-white text-[11px] sm:text-xs h-9 px-3 sm:px-4 flex items-center justify-center relative min-w-0">
+          <p className="truncate pr-6 tracking-wide text-center min-w-0">
             {settings.concept} · {settings.tagline} · Cupom{' '}
             <span className="font-mono text-[#C5A15A]">CULTURA10</span>
           </p>

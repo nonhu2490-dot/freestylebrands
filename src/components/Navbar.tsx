@@ -132,8 +132,8 @@ export function Navbar() {
   }, [instantQuery, products]);
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FBF7F2]/95 backdrop-blur-md border-b border-[#EDE8E2]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 bg-[#FBF7F2]/95 backdrop-blur-md border-b border-[#EDE8E2] w-full max-w-full overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-3 sm:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-3 sm:gap-6 min-w-0">
         {/* Zone 1: Single-line Brand Wordmark */}
         <button
           type="button"

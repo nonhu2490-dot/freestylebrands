@@ -31,8 +31,8 @@ export function HeroBanner() {
   };
 
   return (
-    <section className="relative bg-[#F5E9DD]/60 border-b border-[#EDE8E2]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-8">
+    <section className="relative bg-[#F5E9DD]/60 border-b border-[#EDE8E2] w-full max-w-full overflow-hidden">
+      <div className="max-w-7xl mx-auto px-3 sm:px-8 pt-4 sm:pt-10 pb-6 sm:pb-8 min-w-0">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch bg-white border border-[#EDE8E2] rounded-2xl overflow-hidden shadow-sm">
           {/* Editorial copy left */}
           <div className="lg:col-span-5 p-8 sm:p-12 lg:p-14 flex flex-col justify-between bg-[#FBF7F2]">

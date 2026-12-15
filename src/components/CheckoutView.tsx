@@ -429,29 +429,29 @@ export function CheckoutView() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col sm:flex-row gap-3">
             <button
               type="button"
               onClick={() => navigate('minha-conta')}
-              className="btn-fs-gold flex-1 min-w-[200px] py-3.5 px-6 bg-[#C5A15A] text-[#1A2A4A] text-sm font-semibold rounded-full hover:bg-[#9C7935] hover:text-white inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="btn-fs-gold w-full sm:flex-1 py-3.5 px-6 bg-[#C5A15A] text-[#1A2A4A] text-sm font-semibold rounded-full hover:bg-[#9C7935] hover:text-white inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Package className="w-4 h-4" />
+              <Package className="w-4 h-4 shrink-0" />
               <span>Acompanhar Meu Pedido</span>
             </button>
             <a
               href={completedOrder.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-fs-primary flex-1 min-w-[220px] py-3.5 px-6 bg-[#1A2A4A] text-white text-sm font-medium rounded-full hover:bg-[#C5A15A] hover:text-[#1A2A4A] inline-flex items-center justify-center gap-2"
+              className="btn-fs-primary w-full sm:flex-1 py-3.5 px-6 bg-[#1A2A4A] text-white text-sm font-medium rounded-full hover:bg-[#C5A15A] hover:text-[#1A2A4A] inline-flex items-center justify-center gap-2"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-4 h-4 shrink-0" />
               <span>Enviar no WhatsApp</span>
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-4 h-4 shrink-0" />
             </a>
             <button
               type="button"
               onClick={() => navigate('home')}
-              className="btn-fs-secondary px-6 py-3.5 border border-[#EDE8E2] bg-white text-[#1A2A4A] text-sm font-medium rounded-full hover:border-[#C5A15A] cursor-pointer"
+              className="btn-fs-secondary w-full sm:w-auto px-6 py-3.5 border border-[#EDE8E2] bg-white text-[#1A2A4A] text-sm font-medium rounded-full hover:border-[#C5A15A] cursor-pointer"
             >
               Voltar à Loja
             </button>
